@@ -49,6 +49,17 @@ Photos and cards live in `public/invites/iron-man-wedding/`.
 - **Music**: put an mp3 in the public folder and set `music.src`. If it's empty, a soft generated ambient score plays. Music only starts after the guest taps **Enter Invitation**.
 - **Story**: currently a sample (`story.isSample: true`). Replace it with the couple's own words, then set `isSample` to `false`.
 
+## Editing the Golden Moment wedding invitation
+
+Route: `/invite/golden-moment-wedding` (Shabnam & Sunny · 30 Jan – 1 Feb 2027 · Rotary Bhawan, Palampur). Every name, parentage line, timing, phone number and line of copy — English and हिंदी — is in **`src/invites/golden-moment-wedding/goldenMoment.config.ts`**.
+
+- **Opening**: red velvet curtains over a gold Ganesh ji; tap to part them. The hanging temple bells on the first page can be tapped to ring (a synthesised chime, no audio file).
+- **Schedule**: edit `days[]` — add or change events and the three day-cards, the countdown (first event) and the per-event *Add to calendar* links update themselves.
+- **Hindi**: items whose Hindi is identical to the English (`Maine`, `Samuhat`) are left in Latin script until the family confirms the Devanagari spelling.
+- **Venue**: set `venue.mapLink` to an exact Google Maps share link when you have one; until then the buttons search `venue.mapQuery`.
+- **RSVP**: a form only (name, yes/no, guest count) — no phone numbers are shown. The reply opens in WhatsApp to `rsvp.whatsappNumber`.
+- **Music**: plays `public/songs/vaaroon-forever.mp3` (same song as Royal Rose) once the curtains open. To change it, replace the file or edit `music.src`; empty means no music button.
+
 ## Adding a new theme
 
 1. Create `src/invites/<slug>/` with its own `config.ts` and components.

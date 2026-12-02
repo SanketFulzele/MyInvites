@@ -1,6 +1,7 @@
 import type { ThemeMeta } from '../../themes/registry'
 import { AshokChakra, BodhiCanopy, Buddha } from '../../invites/bodhi-wedding/art'
 import { Medallion, ROSE_CLUSTER } from '../../invites/royal-rose-wedding/art'
+import { Ganesh, Kalash } from '../../invites/golden-moment-wedding/art'
 
 /** Pure-CSS preview artwork for each theme (no external images needed). */
 export default function ThemePreview({ preview }: { preview: ThemeMeta['preview'] }) {
@@ -8,6 +9,7 @@ export default function ThemePreview({ preview }: { preview: ThemeMeta['preview'
   if (preview === 'sakura') return <SakuraPreview />
   if (preview === 'bodhi') return <BodhiPreview />
   if (preview === 'royal-rose') return <RoyalRosePreview />
+  if (preview === 'golden-moment') return <GoldenMomentPreview />
   return null
 }
 
@@ -125,6 +127,30 @@ function RoyalRosePreview() {
       <div className="absolute inset-x-0 bottom-5 text-center">
         <p className="font-montserrat text-[9px] font-semibold uppercase tracking-[0.3em] text-rr-gold-deep">Tap the book to open</p>
         <p className="mt-1 font-playfair text-2xl italic text-rr-wine">Royal Rose</p>
+      </div>
+    </div>
+  )
+}
+
+function GoldenMomentPreview() {
+  return (
+    <div className="relative h-full w-full overflow-hidden" style={{ background: 'radial-gradient(110% 70% at 50% 28%, #fff6dc 0%, #f8e4b2 62%, #eecb86 100%)' }}>
+      {/* red velvet drapes sweeping down the top corners */}
+      <div aria-hidden className="absolute -left-3 -top-2 h-28 w-24 [clip-path:polygon(0_0,100%_0,62%_40%,0_100%)] gm-curtain" />
+      <div aria-hidden className="absolute -right-3 -top-2 h-28 w-24 [clip-path:polygon(0_0,100%_0,100%_100%,38%_40%)] gm-curtain" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-[linear-gradient(90deg,#8f6a22,#f6e3a4,#c9a24a,#f6e3a4,#8f6a22)]" />
+      <div className="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2">
+        <div className="gm-glow absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,120,.7),transparent_70%)]" />
+        <Ganesh className="relative h-[5.6rem] w-auto" />
+      </div>
+      <p className="absolute inset-x-0 top-[50%] text-center font-devanagari text-[10px] text-gm-maroon">॥ श्री गणेशाय नमः ॥</p>
+      <p className="absolute inset-x-0 top-[57%] text-center font-playfair text-[1.7rem] font-bold leading-none text-gm-crimson">Shabnam</p>
+      <p className="absolute inset-x-0 top-[68%] text-center font-montserrat text-[8px] font-bold uppercase tracking-[0.4em] text-gm-gold-deep">with</p>
+      <p className="absolute inset-x-0 top-[72%] text-center font-playfair text-[1.7rem] font-bold leading-none text-gm-crimson">Sunny</p>
+      <Kalash className="absolute -left-1 bottom-9 h-16 w-auto opacity-95" />
+      <div className="absolute inset-x-0 bottom-5 text-center">
+        <p className="font-montserrat text-[9px] font-semibold uppercase tracking-[0.3em] text-gm-gold-deep">Tap to open the curtains</p>
+        <p className="mt-1 font-playfair text-2xl italic text-gm-maroon">Golden Moment</p>
       </div>
     </div>
   )

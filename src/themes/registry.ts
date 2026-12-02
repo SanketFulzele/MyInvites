@@ -18,7 +18,7 @@ export interface ThemeMeta {
   /** Short mood words shown as chips on the card */
   highlights: string[]
   /** Which preview artwork the theme card renders */
-  preview: 'iron-man' | 'sakura' | 'bodhi' | 'royal-rose'
+  preview: 'iron-man' | 'sakura' | 'bodhi' | 'royal-rose' | 'golden-moment'
   /** Lazily loaded so each theme ships as its own bundle */
   component: LazyExoticComponent<ComponentType>
 }
@@ -68,6 +68,16 @@ export const themes: ThemeMeta[] = [
     highlights: ['3D book opening', 'Pull-the-tassel scroll', 'Swipe carousels', 'English + मराठी'],
     preview: 'royal-rose',
     component: lazy(() => import('../invites/royal-rose-wedding/RoyalRoseInvite')),
+  },
+  {
+    slug: 'golden-moment-wedding',
+    title: 'Golden Moment',
+    category: 'Wedding',
+    description:
+      'Red velvet curtains part over a gold Ganesh ji, temple bells you can ring, a three-day Golden Moment schedule and a Dhauladhar-hills venue map — made for Shabnam & Sunny.',
+    highlights: ['Curtain opening', 'Ring the bells', 'Three-day schedule', 'English + हिंदी'],
+    preview: 'golden-moment',
+    component: lazy(() => import('../invites/golden-moment-wedding/GoldenMomentInvite')),
   },
 ]
 

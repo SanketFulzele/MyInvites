@@ -120,6 +120,17 @@
   --color-rr-gold-deep: #9a7637;
   --color-rr-champagne: #e8d3a8;
   --color-rr-ink: #3d2027;
+
+  /* Golden Moment wedding */
+  --color-gm-cream: #fbf1da;
+  --color-gm-ivory: #fff8e8;
+  --color-gm-crimson: #a3162b;
+  --color-gm-maroon: #7a1021;
+  --color-gm-deep: #46090f;
+  --color-gm-gold: #c9a24a;
+  --color-gm-gold-soft: #f0d890;
+  --color-gm-gold-deep: #8f6a22;
+  --color-gm-ink: #4a1a1f;
 }
 
 /* Bodhi: warm parchment with a faint mandala watermark */
@@ -437,3 +448,46 @@ body {
 .ironheart-beat { transform-origin: 50% 55%; will-change: transform; animation: ironheart-beat 1.6s ease-in-out infinite; }
 @keyframes ironheart-ecg { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
 .ironheart-ecg { stroke-dasharray: 18 82; animation: ironheart-ecg 2.4s linear infinite; filter: drop-shadow(0 0 3px rgba(102, 217, 255, .8)); }
+
+/* ───────── Golden Moment wedding (red velvet curtains, gold & cream) ───────── */
+.gm-paper {
+  background-color: #fbf1da;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .42  0 0 0 0 .15  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 246, 220, .9), transparent 65%);
+}
+.gm-velvet {
+  background-color: #7a1021;
+  background-image:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 150, 160, .22), transparent 55%),
+    radial-gradient(140% 120% at 80% 110%, rgba(20, 0, 6, .55), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .8  0 0 0 0 .85  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>");
+}
+/* stage curtain: vertical folds, darker at the top and bottom */
+.gm-curtain {
+  background-color: #8e1226;
+  background-image:
+    linear-gradient(180deg, rgba(20, 0, 6, .55) 0%, rgba(20, 0, 6, 0) 24%, rgba(20, 0, 6, 0) 78%, rgba(20, 0, 6, .5) 100%),
+    repeating-linear-gradient(90deg, #5e0a18 0, #a3162b 16px, #c9293f 26px, #9b1529 42px, #5e0a18 58px);
+  box-shadow: inset 0 0 40px rgba(20, 0, 6, .45);
+}
+.gm-gold-text {
+  background: linear-gradient(105deg, #9a7637 0%, #f6e3a4 35%, #c9a24a 55%, #fbefc6 75%, #a8833f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes gm-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes gm-swing { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes gm-glow { 0%, 100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes gm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes gm-pulse { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes gm-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.gm-sway { transform-origin: 50% 0; animation: gm-sway 5.5s ease-in-out infinite; }
+.gm-swing { transform-origin: 50% 0; animation: gm-swing 4.2s ease-in-out infinite; }
+.gm-glow { animation: gm-glow 5s ease-in-out infinite; }
+.gm-bob { animation: gm-bob 1.8s ease-in-out infinite; }
+.gm-pulse { transform-box: fill-box; transform-origin: center; animation: gm-pulse 2s ease-out infinite; }
+.gm-pin { transform-box: fill-box; transform-origin: 50% 100%; animation: gm-bob 1.8s ease-in-out infinite; }
+/* pause looping decoration while it is off-screen (set by an IntersectionObserver) */
+.gm-offscreen, .gm-offscreen * { animation-play-state: paused !important; }
