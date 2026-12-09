@@ -171,6 +171,9 @@ export function Closing() {
         <Share2 className="h-4 w-4" /> <span className={lang === 'hi' ? 'font-devanagari' : ''}>{t(C.copy.share)}</span>
       </button>
       
+      <div className="mx-auto mt-8 flex items-center justify-center gap-3">
+       
+      </div>
       
       <p className="mt-1 font-montserrat text-xs text-gm-ink/40">
         Crafted with love by{' '}
