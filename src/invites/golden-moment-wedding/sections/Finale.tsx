@@ -170,7 +170,6 @@ export function Closing() {
       <button type="button" onClick={() => void share()} className="mt-8 inline-flex min-h-[44px] items-center gap-2 font-montserrat text-sm font-medium text-gm-crimson">
         <Share2 className="h-4 w-4" /> <span className={lang === 'hi' ? 'font-devanagari' : ''}>{t(C.copy.share)}</span>
       </button>
-
       {/* <div className="mx-auto mt-8 flex items-center justify-center gap-3">
         <span className="h-px w-10 bg-gm-gold/50" />
         <p className="font-montserrat text-[11px] font-medium uppercase tracking-[0.25em] text-gm-ink/50">
