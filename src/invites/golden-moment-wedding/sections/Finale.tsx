@@ -172,7 +172,11 @@ export function Closing() {
       </button>
       
       <div className="mx-auto mt-8 flex items-center justify-center gap-3">
-       
+        <span className="h-px w-10 bg-gm-gold/50" />
+        <p className="font-montserrat text-[11px] font-medium uppercase tracking-[0.25em] text-gm-ink/50">
+          {DESIGNER.label} <span className="font-playfair text-base normal-case tracking-normal italic text-gm-crimson">{DESIGNER.name}</span>
+        </p>
+        <span className="h-px w-10 bg-gm-gold/50" />
       </div>
       
       <p className="mt-1 font-montserrat text-xs text-gm-ink/40">
